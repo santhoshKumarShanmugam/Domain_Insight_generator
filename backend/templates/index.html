@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domain AI Vision Insights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+    <header>
+        <h1>📊 Domain AI Vision Insights</h1>
+        <p>AI-powered analysis of uploaded documents and videos that explains the domain concepts in a simple, easy-to-understand way and highlights key insights.</p>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('pdf')" id="tab-btn-pdf">
+            <span class="tab-icon">📄</span>PDF / PPTX
+        </button>
+        <button class="tab-btn" onclick="switchTab('video')" id="tab-btn-video">
+            <span class="tab-icon">🎬</span>Video
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <!-- ============ PDF/PPTX TAB ============ -->
+        <div id="tab-pdf" class="tab-panel active">
+        <section class="upload-box">
+            <input type="file" id="pdf" accept=".pdf,.pptx,.ppt" />
+            <button onclick="uploadPDF()">Upload &amp; Convert</button>
+            <button class="btn-danger" onclick="resetAll()">Reset</button>
+            <div id="progress" class="hidden">Converting PDF…</div>
+        </section>
+
+        <!-- Slide preview cards for selection -->
+        <section id="preview" class="hidden">
+            <div class="selection-header">
+                <h2>Select slides to analyze</h2>
+                <div class="selection-actions">
+                    <button class="btn-secondary" onclick="toggleAll()">Select All</button>
+                    <button onclick="analyzeSelected()">Analyze Selected</button>
+                </div>
+            </div>
+
+            <!-- Story mode toggle -->
+            <div class="story-toggle-row">
+                <label class="toggle-label" for="story-toggle">
+                    <span class="toggle-switch">
+                        <input type="checkbox" id="story-toggle" />
+                        <span class="toggle-slider"></span>
+                    </span>
+                    <span>Story Mode</span>
+                    <span class="toggle-hint">Enable to get insights told as an engaging narrative</span>
+                </label>
+            </div>
+
+            <!-- Prompt variable fields -->
+            <div class="prompt-params">
+                <div class="param-field">
+                    <label for="exposure-level">Exposure to Domain</label>
+                    <input type="text" id="exposure-level" list="exposure-list" placeholder="Type or select..." />
+                    <datalist id="exposure-list">
+                        <option value="Beginner">
+                        <option value="Intermediate">
+                        <option value="Expert">
+                    </datalist>
+                </div>
+            </div>
+
+            <div id="slides" class="slides-grid"></div>
+        </section>
+
+        <div id="analyze-progress" class="hidden analyze-progress">Analyzing selected slides…</div>
+
+        <!-- Analysis results -->
+        <section id="results" class="results"></section>
+        </div><!-- end tab-pdf -->
+
+        <!-- ============ VIDEO TAB ============ -->
+        <div id="tab-video" class="tab-panel">
+
+            <!-- Upload zone -->
+            <div class="video-upload-area" id="video-drop-zone">
+                <span class="upload-icon">🎥</span>
+                <div class="upload-title">Drop a video here or click to browse</div>
+                <div class="upload-subtitle">MP4, MKV, AVI, MOV — up to 500 MB</div>
+                <input type="file" id="video-file" accept="video/*" onchange="handleVideoSelect(this)" />
+            </div>
+
+            <!-- File info (shown after selection) -->
+            <div id="video-file-info" class="video-file-info hidden">
+                <span class="file-icon">🎞️</span>
+                <span class="file-name" id="video-file-name"></span>
+                <button class="file-remove" onclick="clearVideo()" title="Remove">&times;</button>
+            </div>
+
+            <!-- Actions -->
+            <div class="video-actions">
+                <button id="video-analyze-btn" onclick="analyzeVideo()" disabled>Transcribe &amp; Summarize</button>
+                <button class="btn-danger" onclick="resetVideo()">Reset</button>
+            </div>
+
+            <!-- Progress -->
+            <div id="video-progress" class="video-progress hidden">
+                <div class="progress-label">
+                    <span class="spinner"></span>
+                    <span id="video-progress-text">Uploading video…</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="video-progress-bar"></div>
+                </div>
+                <div class="progress-step" id="video-progress-step"></div>
+            </div>
+
+            <!-- Summary result -->
+            <div id="video-result" class="hidden"></div>
+
+        </div><!-- end tab-video -->
+
+    </main>
+
+    <footer>Vision Insights &mdash; AI-powered analysis for documents &amp; videos</footer>
+
+    <!-- Image Preview Lightbox -->
+    <div id="image-lightbox" class="lightbox-overlay hidden" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <h3 id="lightbox-title"></h3>
+            <img id="lightbox-img" src="" alt="Preview" />
+        </div>
+    </div>
+
+    <!-- Teams Modal -->
+    <div id="teams-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Post to Microsoft Teams</h2>
+                <button class="modal-close" onclick="closeTeamsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label for="teams-webhook">Webhook URL</label>
+                <input type="text" id="teams-webhook" placeholder="https://outlook.office.com/webhook/..." />
+
+                <label for="teams-channel">Channel Name</label>
+                <input type="text" id="teams-channel" placeholder="e.g. General" />
+
+                <label for="teams-title">Message Title</label>
+                <input type="text" id="teams-title" placeholder="e.g. Slide Insight Report" />
+
+                <div class="modal-preview">
+                    <p><strong>Slide:</strong> <span id="modal-slide-no"></span></p>
+                    <p><strong>Insight Preview:</strong></p>
+                    <div id="modal-insight-preview" class="modal-insight-text"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeTeamsModal()">Cancel</button>
+                <button class="btn-teams" onclick="postToTeams()">Post to Teams</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ========== TAB NAVIGATION ========== */
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('tab-btn-' + tab).classList.add('active');
+        }
+
+        /* ========== VIDEO TAB ========== */
+        let videoFile = null;
+
+        function handleVideoSelect(input) {
+            if (!input.files.length) return;
+            videoFile = input.files[0];
+            document.getElementById('video-file-name').textContent = videoFile.name;
+            document.getElementById('video-file-info').classList.remove('hidden');
+            document.getElementById('video-drop-zone').style.display = 'none';
+            document.getElementById('video-analyze-btn').disabled = false;
+        }
+
+        function clearVideo() {
+            videoFile = null;
+            document.getElementById('video-file').value = '';
+            document.getElementById('video-file-info').classList.add('hidden');
+            document.getElementById('video-drop-zone').style.display = '';
+            document.getElementById('video-analyze-btn').disabled = true;
+        }
+
+        function resetVideo() {
+            clearVideo();
+            document.getElementById('video-progress').classList.add('hidden');
+            document.getElementById('video-result').classList.add('hidden');
+            document.getElementById('video-result').innerHTML = '';
+        }
+
+        function setVideoProgress(text, step, pct) {
+            document.getElementById('video-progress-text').textContent = text;
+            document.getElementById('video-progress-step').textContent = step || '';
+            document.getElementById('video-progress-bar').style.width = pct + '%';
+        }
+
+        async function analyzeVideo() {
+            if (!videoFile) { alert('Please select a video file'); return; }
+
+            const prog = document.getElementById('video-progress');
+            prog.classList.remove('hidden');
+            document.getElementById('video-result').classList.add('hidden');
+            document.getElementById('video-result').innerHTML = '';
+            document.getElementById('video-analyze-btn').disabled = true;
+
+            setVideoProgress('Uploading video…', 'Sending file to server', 15);
+
+            const form = new FormData();
+            form.append('video', videoFile);
+
+            try {
+                setVideoProgress('Transcribing audio…', 'Extracting speech from video', 40);
+                const resp = await fetch('/video/analyze', { method: 'POST', body: form });
+                const data = await resp.json();
+
+                if (!resp.ok || data.error) {
+                    alert('Error: ' + (data.error || 'Unknown error'));
+                    prog.classList.add('hidden');
+                    document.getElementById('video-analyze-btn').disabled = false;
+                    return;
+                }
+
+                setVideoProgress('Done!', '', 100);
+                setTimeout(() => prog.classList.add('hidden'), 600);
+
+                // Render result
+                const container = document.getElementById('video-result');
+                const formatted = formatInsight(data.summary);
+
+                let transcriptHtml = '';
+                if (data.transcript) {
+                    transcriptHtml = `
+                        <button class="transcript-toggle" onclick="toggleTranscript(this)">
+                            <span class="chevron">▶</span> View Full Transcript
+                        </button>
+                        <div class="transcript-content">
+                            <div class="transcript-text">${escapeHtml(data.transcript)}</div>
+                        </div>
+                    `;
+                }
+
+                container.innerHTML = `
+                    <div class="video-result">
+                        <div class="video-result-header">
+                            <span class="header-icon">📝</span>
+                            <h2>Video Summary</h2>
+                        </div>
+                        <div class="video-result-body">
+                            ${formatted}
+                            ${transcriptHtml}
+                        </div>
+                    </div>
+                `;
+                container.classList.remove('hidden');
+            } catch (e) {
+                alert('Network error: ' + e.message);
+                prog.classList.add('hidden');
+            }
+            document.getElementById('video-analyze-btn').disabled = false;
+        }
+
+        function toggleTranscript(btn) {
+            btn.classList.toggle('open');
+            const content = btn.nextElementSibling;
+            content.classList.toggle('open');
+        }
+
+        function escapeHtml(text) {
+            const d = document.createElement('div');
+            d.textContent = text;
+            return d.innerHTML;
+        }
+
+        /* Drag-and-drop for video */
+        document.addEventListener('DOMContentLoaded', () => {
+            const zone = document.getElementById('video-drop-zone');
+            if (!zone) return;
+            ['dragenter', 'dragover'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('drag-over'); }));
+            ['dragleave', 'drop'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.remove('drag-over'); }));
+            zone.addEventListener('drop', ev => {
+                const files = ev.dataTransfer.files;
+                if (files.length) {
+                    document.getElementById('video-file').files = files;
+                    handleVideoSelect(document.getElementById('video-file'));
+                }
+            });
+        });
+
+        /* ========== PDF/PPTX TAB ========== */
+        let allSelected = false;
+
+        async function uploadPDF() {
+            const fileInput = document.getElementById("pdf");
+            if (!fileInput.files.length) {
+                alert("Please select a PDF file");
+                return;
+            }
+
+            document.getElementById("progress").classList.remove("hidden");
+            document.getElementById("preview").classList.add("hidden");
+            document.getElementById("results").innerHTML = "";
+            document.getElementById("slides").innerHTML = "";
+
+            const formData = new FormData();
+            formData.append("pdf", fileInput.files[0]);
+
+            const response = await fetch("/convert", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            document.getElementById("progress").classList.add("hidden");
+
+            if (!response.ok || data.error) {
+                alert("Conversion failed: " + (data.error || "Unknown error"));
+                return;
+            }
+
+            const slidesContainer = document.getElementById("slides");
+            data.forEach(page => {
+                const card = document.createElement("div");
+                card.className = "slide-card";
+                card.dataset.page = page.page;
+                card.onclick = () => card.classList.toggle("selected");
+
+                card.innerHTML = `
+                    <div class="slide-check">✓</div>
+                    <button class="slide-preview-btn" onclick="event.stopPropagation(); previewSlide('${page.image_url}', ${page.page})" title="Preview">&#128065;</button>
+                    <img src="${page.image_url}" alt="Slide ${page.page}" />
+                    <span class="slide-label">Slide ${page.page}</span>
+                `;
+                slidesContainer.appendChild(card);
+            });
+
+            document.getElementById("preview").classList.remove("hidden");
+
+            // Stagger-animate slide cards
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.slide-card').forEach((card, i) => {
+                    setTimeout(() => card.classList.add('animate-in'), i * 70);
+                });
+            });
+        }
+
+        function toggleAll() {
+            const cards = document.querySelectorAll(".slide-card");
+            allSelected = !allSelected;
+            cards.forEach(c => {
+                if (allSelected) c.classList.add("selected");
+                else c.classList.remove("selected");
+            });
+        }
+
+        async function analyzeSelected() {
+            const selected = document.querySelectorAll(".slide-card.selected");
+            if (!selected.length) {
+                alert("Please select at least one slide");
+                return;
+            }
+
+            const exposureLevel = document.getElementById("exposure-level").value.trim();
+
+            if (!exposureLevel) {
+                alert("Please select an Exposure Level before analyzing.");
+                return;
+            }
+
+            const pages = Array.from(selected).map(c => parseInt(c.dataset.page));
+
+            document.getElementById("analyze-progress").classList.remove("hidden");
+            document.getElementById("results").innerHTML = "";
+
+            const storyMode = document.getElementById("story-toggle").checked;
+
+            const response = await fetch("/analyze", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ pages, exposure_level: exposureLevel, story_mode: storyMode })
+            });
+
+            const data = await response.json();
+            document.getElementById("analyze-progress").classList.add("hidden");
+
+            data.forEach((slide, idx) => {
+                const card = document.createElement("div");
+                card.className = "result-card";
+                card.style.animationDelay = `${idx * 0.12}s`;
+
+                // Store insight in cache to avoid inline escaping issues
+                insightCache[slide.page] = slide.insight;
+
+                // Format the insight text with proper HTML
+                const formatted = formatInsight(slide.insight);
+
+                card.innerHTML = `
+                    <div class="result-header">
+                        <h2>Slide ${slide.page}</h2>
+                        <div class="result-actions">
+                            <button class="btn-secondary" data-page="${slide.page}" data-action="quiz">📝 Generate Quiz</button>
+                            <button class="btn-teams" data-page="${slide.page}" data-action="teams">Post to Teams</button>
+                        </div>
+                    </div>
+                    <div class="result-body">${formatted}</div>
+                `;
+
+                // Attach event listeners safely (no inline onclick escaping issues)
+                card.querySelector('[data-action="quiz"]').addEventListener('click', function() {
+                    generateQuiz(slide.page, this);
+                });
+                card.querySelector('[data-action="teams"]').addEventListener('click', function() {
+                    openTeamsModal(slide.page);
+                });
+
+                document.getElementById("results").appendChild(card);
+            });
+        }
+
+        async function resetAll() {
+            await fetch("/reset", { method: "POST" });
+            document.getElementById("slides").innerHTML = "";
+            document.getElementById("results").innerHTML = "";
+            document.getElementById("preview").classList.add("hidden");
+            document.getElementById("analyze-progress").classList.add("hidden");
+            document.getElementById("pdf").value = "";
+            allSelected = false;
+        }
+
+        let currentTeamsSlide = null;
+        let currentTeamsInsight = "";
+
+        function openTeamsModal(page) {
+            const insight = insightCache[page] || '';
+            currentTeamsSlide = page;
+            currentTeamsInsight = insight;
+            document.getElementById("modal-slide-no").textContent = `Slide ${page}`;
+            document.getElementById("modal-insight-preview").textContent =
+                typeof insight === "string" ? insight.substring(0, 300) + (insight.length > 300 ? "…" : "") : JSON.stringify(insight).substring(0, 300);
+            document.getElementById("teams-title").value = `Insight – Slide ${page}`;
+            document.getElementById("teams-modal").classList.remove("hidden");
+        }
+
+        function closeTeamsModal() {
+            document.getElementById("teams-modal").classList.add("hidden");
+            currentTeamsSlide = null;
+            currentTeamsInsight = "";
+        }
+
+        async function postToTeams() {
+            const webhook = document.getElementById("teams-webhook").value.trim();
+            const channel = document.getElementById("teams-channel").value.trim();
+            const title = document.getElementById("teams-title").value.trim();
+
+            if (!webhook) {
+                alert("Please enter the Teams Webhook URL");
+                return;
+            }
+
+            const isQuiz = currentTeamsInsight === "__QUIZ__";
+            const url = isQuiz ? "/post-quiz-to-teams" : "/post-to-teams";
+            const body = isQuiz
+                ? {
+                    webhook_url: webhook,
+                    title: title,
+                    page: currentQuizPage,
+                    questions: quizCache[currentQuizPage] || []
+                }
+                : {
+                    webhook_url: webhook,
+                    channel: channel,
+                    title: title,
+                    page: currentTeamsSlide,
+                    insight: currentTeamsInsight
+                };
+
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+
+            const result = await response.json();
+            if (result.status === "ok") {
+                alert(isQuiz ? "Quiz posted to Teams!" : "Successfully posted to Teams!");
+                closeTeamsModal();
+            } else {
+                alert("Failed to post: " + (result.error || "Unknown error"));
+            }
+        }
+
+        /* ========== INSIGHT CACHE (avoids unsafe inline onclick escaping) ========== */
+        const insightCache = {}; // page -> insight string
+
+        /* ========== QUIZ ========== */
+        const quizCache = {}; // page -> questions[]
+
+        async function generateQuiz(page, btn) {
+            const insight = insightCache[page];
+            if (!insight) { alert('No insight found for this slide.'); return; }
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "Generating quiz…";
+
+            try {
+                const resp = await fetch("/generate-quiz", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ page, insight, num_questions: 5 })
+                });
+                const data = await resp.json();
+                if (!resp.ok || data.status !== "ok") {
+                    alert("Quiz generation failed: " + (data.error || "Unknown error"));
+                    return;
+                }
+                quizCache[page] = data.questions;
+                renderQuizCard(page, data.questions);
+            } catch (e) {
+                alert("Network error: " + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        function renderQuizCard(page, questions) {
+            // Remove any existing quiz card for this page
+            const existing = document.querySelector(`.quiz-card[data-page="${page}"]`);
+            if (existing) existing.remove();
+
+            const card = document.createElement("div");
+            card.className = "result-card quiz-card";
+            card.dataset.page = page;
+
+            let questionsHtml = questions.map((q, i) => {
+                const opts = ["A", "B", "C", "D"].map(k => `
+                    <label class="quiz-option">
+                        <input type="radio" name="quiz-${page}-q${i}" value="${k}" />
+                        <span><strong>${k}.</strong> ${escapeHtml(q.options[k] || "")}</span>
+                    </label>
+                `).join("");
+                return `
+                    <div class="quiz-question" data-answer="${q.answer}" data-explanation="${escapeHtml(q.explanation || '')}">
+                        <p class="quiz-q-text"><strong>Q${i + 1}.</strong> ${escapeHtml(q.question)}</p>
+                        <div class="quiz-options">${opts}</div>
+                        <div class="quiz-feedback hidden"></div>
+                    </div>
+                `;
+            }).join("");
+
+            card.innerHTML = `
+                <div class="result-header">
+                    <h2>📝 Quiz – Slide ${page}</h2>
+                    <div class="result-actions">
+                        <button class="btn-secondary" onclick="checkQuizAnswers(${page})">Check Answers</button>
+                        <button class="btn-teams" onclick="openQuizTeamsModal(${page})">Post Quiz to Teams</button>
+                    </div>
+                </div>
+                <div class="result-body">
+                    ${questionsHtml}
+                </div>
+            `;
+            document.getElementById("results").appendChild(card);
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function checkQuizAnswers(page) {
+            const card = document.querySelector(`.quiz-card[data-page="${page}"]`);
+            if (!card) return;
+            card.querySelectorAll(".quiz-question").forEach((qEl, i) => {
+                const correct = qEl.dataset.answer;
+                const explanation = qEl.dataset.explanation;
+                const selected = qEl.querySelector(`input[name="quiz-${page}-q${i}"]:checked`);
+                const fb = qEl.querySelector(".quiz-feedback");
+                fb.classList.remove("hidden", "correct", "wrong");
+                if (!selected) {
+                    fb.classList.add("wrong");
+                    fb.textContent = `Not answered. Correct: ${correct}. ${explanation}`;
+                } else if (selected.value === correct) {
+                    fb.classList.add("correct");
+                    fb.textContent = `✔ Correct! ${explanation}`;
+                } else {
+                    fb.classList.add("wrong");
+                    fb.textContent = `✘ Wrong. Correct: ${correct}. ${explanation}`;
+                }
+            });
+        }
+
+        let currentQuizPage = null;
+        function openQuizTeamsModal(page) {
+            currentQuizPage = page;
+            currentTeamsSlide = page;
+            currentTeamsInsight = "__QUIZ__"; // marker so postToTeams routes correctly
+            document.getElementById("modal-slide-no").textContent = `Quiz – Slide ${page}`;
+            const qs = quizCache[page] || [];
+            const preview = qs.map((q, i) => `Q${i + 1}. ${q.question}`).join("\n");
+            document.getElementById("modal-insight-preview").textContent =
+                preview.substring(0, 400) + (preview.length > 400 ? "…" : "");
+            document.getElementById("teams-title").value = `Quiz – Slide ${page}`;
+            document.getElementById("teams-modal").classList.remove("hidden");
+        }
+
+        function previewSlide(imageUrl, pageNo) {
+            document.getElementById("lightbox-img").src = imageUrl;
+            document.getElementById("lightbox-title").textContent = "Slide " + pageNo;
+            document.getElementById("image-lightbox").classList.remove("hidden");
+        }
+
+        function closeLightbox() {
+            document.getElementById("image-lightbox").classList.add("hidden");
+            document.getElementById("lightbox-img").src = "";
+        }
+
+        function formatInsight(text) {
+            if (typeof text !== "string") {
+                return `<pre>${JSON.stringify(text, null, 2)}</pre>`;
+            }
+            // Convert markdown-like formatting to HTML
+            let html = text
+                .replace(/## (.+)/g, '<h3>$1</h3>')
+                .replace(/# (.+)/g, '<h2>$1</h2>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/^- (.+)$/gm, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+                .replace(/<\/ul>\s*<ul>/g, '')
+                .replace(/\n{2,}/g, '</p><p>')
+                .replace(/\n/g, '<br/>');
+            return `<p>${html}</p>`;
+        }
+    </script>
+</body>
+</html>
+``

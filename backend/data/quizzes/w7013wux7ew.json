@@ -1,0 +1,78 @@
+{
+  "id": "w7013wux7ew",
+  "title": "Quiz – Slide 5",
+  "page": 5,
+  "created_at": "2026-04-29T14:48:00",
+  "questions": [
+    {
+      "answer": "C",
+      "explanation": "The heat from the inner core powers the convection cells in the mantle, which drives the movement of the plates.",
+      "options": {
+        "A": "The crust",
+        "B": "The mantle",
+        "C": "The inner core",
+        "D": "The asthenosphere"
+      },
+      "question": "What is the primary component that powers the movement of the Earth's plates?"
+    },
+    {
+      "answer": "C",
+      "explanation": "Sedimentation is the process by which sediment accumulates and forms new rock layers as the land subsides.",
+      "options": {
+        "A": "Subduction",
+        "B": "Convection",
+        "C": "Sedimentation",
+        "D": "Plate tectonics"
+      },
+      "question": "What is the term for the process by which the Earth's surface is reshaped as land subsides and sediment accumulates?"
+    },
+    {
+      "answer": "B",
+      "explanation": "The lithosphere includes the crust and the uppermost solid mantle, which together form the solid shell that floats on the molten mantle.",
+      "options": {
+        "A": "Only the crust",
+        "B": "The crust and the uppermost solid mantle",
+        "C": "The mantle and the core",
+        "D": "The asthenosphere and the core"
+      },
+      "question": "What is the composition of the Earth's lithosphere?"
+    },
+    {
+      "answer": "C",
+      "explanation": "The asthenosphere is the squishy layer that allows the lithosphere to move, making the Earth's surface dynamic and ever-changing.",
+      "options": {
+        "A": "It provides the heat that powers the convection cells",
+        "B": "It is the solid shell that floats on the molten mantle",
+        "C": "It is the squishy layer that lets the lithosphere move",
+        "D": "It is the engine that drives the plate tectonics"
+      },
+      "question": "What is the role of the asthenosphere in the Earth's dynamics?"
+    },
+    {
+      "answer": "A",
+      "explanation": "The Earth's surface is shaped by three rock types: igneous, sedimentary, and metamorphic, each formed by different processes.",
+      "options": {
+        "A": "Igneous, sedimentary, and metamorphic",
+        "B": "Igneous, sedimentary, and volcanic",
+        "C": "Metamorphic, volcanic, and sedimentary",
+        "D": "Igneous, volcanic, and metamorphic"
+      },
+      "question": "What are the three types of rocks that shape the Earth's surface?"
+    }
+  ],
+  "responses": [
+    {
+      "name": "Santhoshkumar Shanmugam",
+      "submitted_at": "2026-04-29T14:48:45",
+      "answers": {
+        "q1": "A",
+        "q2": "A",
+        "q3": "A",
+        "q4": "B",
+        "q5": "C"
+      },
+      "score": 0,
+      "total": 5
+    }
+  ]
+}

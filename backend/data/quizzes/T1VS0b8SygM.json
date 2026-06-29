@@ -1,0 +1,64 @@
+{
+  "id": "T1VS0b8SygM",
+  "title": "Quiz – Slide 5",
+  "page": 5,
+  "created_at": "2026-05-12T11:06:59",
+  "questions": [
+    {
+      "answer": "B",
+      "explanation": "The crust is the outermost solid layer of the Earth, varying in thickness from 0 to 100 km.",
+      "options": {
+        "A": "Mantle",
+        "B": "Crust",
+        "C": "Outer Core",
+        "D": "Inner Core"
+      },
+      "question": "What is the outermost solid layer of the Earth, ranging in thickness from 0 to 100 km?"
+    },
+    {
+      "answer": "C",
+      "explanation": "Subduction is the process by which one tectonic plate is forced beneath another, resulting in the formation of deep trenches.",
+      "options": {
+        "A": "Continental Lithosphere",
+        "B": "Mid-Oceanic Ridge",
+        "C": "Subduction",
+        "D": "Sediment Supply"
+      },
+      "question": "What process occurs when one tectonic plate is forced beneath another?"
+    },
+    {
+      "answer": "C",
+      "explanation": "Sedimentary rocks are created through the accumulation and compression of sediments over time.",
+      "options": {
+        "A": "Igneous",
+        "B": "Metamorphic",
+        "C": "Sedimentary",
+        "D": "Asthenosphere"
+      },
+      "question": "What type of rock is formed through the accumulation and compression of sediments?"
+    },
+    {
+      "answer": "C",
+      "explanation": "The asthenosphere is a region of partially molten rock situated beneath the lithosphere.",
+      "options": {
+        "A": "Mantle",
+        "B": "Outer Core",
+        "C": "Asthenosphere",
+        "D": "Inner Core"
+      },
+      "question": "What is the region of partially molten rock located beneath the lithosphere?"
+    },
+    {
+      "answer": "D",
+      "explanation": "The process of sediment supply, accommodation, and in-filling sediments in a sedimentary basin ultimately leads to subsidence.",
+      "options": {
+        "A": "Subduction",
+        "B": "Continental Lithosphere",
+        "C": "Mid-Oceanic Ridge",
+        "D": "Subsidence"
+      },
+      "question": "What is the result of the process of sediment supply, accommodation, and in-filling sediments in a sedimentary basin?"
+    }
+  ],
+  "responses": []
+}

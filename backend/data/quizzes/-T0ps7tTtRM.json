@@ -1,0 +1,78 @@
+{
+  "id": "-T0ps7tTtRM",
+  "title": "Quiz – Slide 5",
+  "page": 5,
+  "created_at": "2026-04-30T03:57:54",
+  "questions": [
+    {
+      "answer": "B",
+      "explanation": "Understanding the Earth's internal structure is crucial for predicting how stress propagates and how heat flows, which is essential for making informed engineering decisions.",
+      "options": {
+        "A": "To identify potential sites for oil reservoirs",
+        "B": "To predict how stress propagates and how heat flows",
+        "C": "To determine the type of rocks that can be found in a given area",
+        "D": "To assess the risk of seismic hazards"
+      },
+      "question": "What is the primary purpose of understanding the Earth's internal structure in the context of subsurface systems?"
+    },
+    {
+      "answer": "C",
+      "explanation": "The main difference between igneous, sedimentary, and metamorphic rocks lies in their formation processes and geological histories, which affect their properties and behavior.",
+      "options": {
+        "A": "Their color and texture",
+        "B": "Their chemical composition and porosity",
+        "C": "Their formation processes and geological histories",
+        "D": "Their strength and density"
+      },
+      "question": "What is the main difference between igneous, sedimentary, and metamorphic rocks?"
+    },
+    {
+      "answer": "C",
+      "explanation": "The subsidence of the Earth's crust, or the slow sinking of the crust, drives the formation of sedimentary basins by creating a depression that accumulates sediments over time.",
+      "options": {
+        "A": "The movement of tectonic plates",
+        "B": "The accumulation of sediments over time",
+        "C": "The subsidence of the Earth's crust",
+        "D": "The erosion of mountain belts"
+      },
+      "question": "What drives the formation of sedimentary basins, according to the provided diagrams?"
+    },
+    {
+      "answer": "C",
+      "explanation": "Convection currents in the mantle play a crucial role in moving plates and driving surface change, which is the engine driving most surface change in the context of plate tectonics.",
+      "options": {
+        "A": "They drive the formation of mid-ocean ridges",
+        "B": "They control the subduction of old lithosphere",
+        "C": "They move plates and drive surface change",
+        "D": "They create mountain belts"
+      },
+      "question": "What is the role of convection currents in the mantle in the context of plate tectonics?"
+    },
+    {
+      "answer": "B",
+      "explanation": "Understanding the different types of rocks is important because they have different porosities, permeabilities, strengths, and chemical compositions, which influence their behavior and potential uses, such as holding water, oil, or gas.",
+      "options": {
+        "A": "Because they have different colors and textures",
+        "B": "Because they have different porosities, permeabilities, strengths, and chemical compositions",
+        "C": "Because they are found in different geological formations",
+        "D": "Because they are formed through different geological processes"
+      },
+      "question": "Why is it important to understand the different types of rocks in the context of subsurface systems?"
+    }
+  ],
+  "responses": [
+    {
+      "name": "Santhoshkumar Shanmugam",
+      "submitted_at": "2026-04-30T05:17:29",
+      "answers": {
+        "q1": "A",
+        "q2": "B",
+        "q3": "C",
+        "q4": "C",
+        "q5": "C"
+      },
+      "score": 2,
+      "total": 5
+    }
+  ]
+}

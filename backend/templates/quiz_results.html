@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Results – {{ m.title }}</title>
+<style>
+  :root{
+    --p1:#6366f1; --p2:#8b5cf6;
+    --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --ok:#10b981; --bad:#ef4444; --warn:#f59e0b;
+    --shadow:0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);min-height:100vh;
+  }
+  .topbar{
+    background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;
+    padding:32px 24px;
+  }
+  .topbar .wrap{max-width:1100px;margin:0 auto}
+  .crumb{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;font-weight:600}
+  .topbar h1{font-size:30px;font-weight:800;margin:6px 0 4px}
+  .topbar p{opacity:.9;font-size:14px}
+  main{max-width:1100px;margin:-30px auto 0;padding:0 24px 48px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .stat{
+    background:var(--card);border-radius:16px;padding:22px 22px;box-shadow:var(--shadow);
+    border:1px solid var(--border);
+  }
+  .stat .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat .val{font-size:32px;font-weight:800;margin-top:6px;color:var(--ink)}
+  .stat .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .ring-stat{display:flex;align-items:center;gap:18px}
+  .ring{
+    width:80px;height:80px;border-radius:50%;flex-shrink:0;
+    background:conic-gradient(var(--p1) calc(var(--pct,0)*1%), #eef2ff 0);
+    display:grid;place-items:center;position:relative;
+  }
+  .ring::after{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
+  .ring span{position:relative;z-index:1;font-weight:800;font-size:16px}
+
+  section{margin-top:32px}
+  h2.section-title{font-size:18px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  h2.section-title::before{content:"";width:4px;height:18px;background:var(--p1);border-radius:2px}
+
+  .qcard{
+    background:var(--card);border-radius:14px;padding:22px;box-shadow:var(--shadow);
+    border:1px solid var(--border);margin-bottom:14px;
+  }
+  .qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .qhead h3{font-size:16px;font-weight:700;color:var(--ink);flex:1}
+  .qhead .corr-pct{
+    font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;flex-shrink:0;
+  }
+  .corr-pct.good{background:#ecfdf5;color:var(--ok)}
+  .corr-pct.mid {background:#fffbeb;color:var(--warn)}
+  .corr-pct.bad {background:#fef2f2;color:var(--bad)}
+  .opt-bars{display:grid;gap:8px;margin-top:10px}
+  .obar{
+    display:grid;grid-template-columns:36px 1fr 60px;gap:10px;align-items:center;font-size:14px;
+  }
+  .obar .k{
+    width:30px;height:30px;border-radius:8px;background:#eef2ff;color:var(--p1);
+    font-weight:700;display:grid;place-items:center;font-size:13px;
+  }
+  .obar.correct .k{background:var(--ok);color:#fff}
+  .obar .text{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .obar .bar{
+    grid-column:2/3;grid-row:2;height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden;margin-top:4px;
+  }
+  .obar .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--p1),var(--p2));border-radius:999px}
+  .obar.correct .bar > i{background:linear-gradient(90deg,#34d399,var(--ok))}
+  .obar .cnt{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .exp{
+    margin-top:12px;padding:10px 14px;background:#f8fafc;border-left:3px solid var(--p1);
+    border-radius:6px;font-size:13.5px;color:#334155;font-style:italic;
+  }
+
+  table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+  th,td{padding:13px 16px;font-size:14px;text-align:left;border-bottom:1px solid var(--border)}
+  th{background:#f8fafc;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td.score{font-weight:700}
+  td.score.good{color:var(--ok)} td.score.mid{color:var(--warn)} td.score.bad{color:var(--bad)}
+
+  .empty{
+    text-align:center;padding:40px 20px;color:var(--muted);background:#fff;border-radius:14px;
+    border:2px dashed var(--border);
+  }
+  .empty .ico{font-size:42px;margin-bottom:8px}
+  .copy{
+    display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--p1);
+    border:1px solid #c7d2fe;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;
+    margin-top:14px;font-family:inherit;font-size:14px;
+  }
+  .copy:hover{background:#eef2ff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="crumb">Quiz Results • Slide {{ m.page }}</div>
+      <h1>{{ m.title }}</h1>
+      <p>Created {{ m.created_at }} UTC • Quiz ID: <code>{{ m.id }}</code></p>
+      <button class="copy" onclick="navigator.clipboard.writeText(window.location.origin + '/quiz/{{ m.id }}'); this.textContent='✓ Link copied'">
+        🔗 Copy quiz link
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <div class="stats">
+      <div class="stat">
+        <div class="lbl">Total Attempts</div>
+        <div class="val">{{ m.total_attempts }}</div>
+        <div class="sub">unique submissions</div>
+      </div>
+      <div class="stat ring-stat">
+        <div class="ring" style="--pct:{{ m.avg_pct }}"><span>{{ m.avg_pct }}%</span></div>
+        <div>
+          <div class="lbl">Average Score</div>
+          <div class="val">{{ m.avg_score }} <small style="font-size:16px;color:var(--muted);font-weight:600">/ {{ m.max_score }}</small></div>
+        </div>
+      </div>
+      <div class="stat">
+        <div class="lbl">Questions</div>
+        <div class="val">{{ m.max_score }}</div>
+        <div class="sub">multiple choice</div>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="section-title">Per-Question Breakdown</h2>
+      {% if m.total_attempts == 0 %}
+        <div class="empty">
+          <div class="ico">📊</div>
+          <strong>No responses yet.</strong>
+          <p>Share the quiz link with your team to start collecting responses.</p>
+        </div>
+      {% else %}
+        {% for q in m.per_question %}
+          {% set cls = 'good' if q.correct_pct >= 70 else ('mid' if q.correct_pct >= 40 else 'bad') %}
+          <div class="qcard">
+            <div class="qhead">
+              <h3>Q{{ q.index }}. {{ q.question }}</h3>
+              <span class="corr-pct {{ cls }}">{{ q.correct_pct }}% correct</span>
+            </div>
+            <div class="opt-bars">
+              {% for k in ['A','B','C','D'] %}
+                {% set count = q.option_counts[k] %}
+                {% set pct = (count / m.total_attempts * 100) | round(0) %}
+                <div class="obar {% if k == q.answer %}correct{% endif %}">
+                  <div class="k">{{ k }}</div>
+                  <div class="text">{{ q.options[k] }}{% if k == q.answer %} ✓{% endif %}</div>
+                  <div class="cnt">{{ count }} ({{ pct }}%)</div>
+                  <div class="bar"><i style="width:{{ pct }}%"></i></div>
+                </div>
+              {% endfor %}
+            </div>
+            {% if q.explanation %}
+              <div class="exp">💡 {{ q.explanation }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </section>
+
+    {% if m.responses %}
+    <section>
+      <h2 class="section-title">All Submissions</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Score</th><th>%</th><th>Submitted (UTC)</th></tr>
+        </thead>
+        <tbody>
+          {% for r in m.responses|reverse %}
+            {% set p = (r.score / r.total * 100) | round(0) %}
+            {% set scls = 'good' if p >= 80 else ('mid' if p >= 50 else 'bad') %}
+            <tr>
+              <td>{{ loop.revindex }}</td>
+              <td><strong>{{ r.name }}</strong></td>
+              <td class="score {{ scls }}">{{ r.score }} / {{ r.total }}</td>
+              <td class="score {{ scls }}">{{ p }}%</td>
+              <td style="color:var(--muted)">{{ r.submitted_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

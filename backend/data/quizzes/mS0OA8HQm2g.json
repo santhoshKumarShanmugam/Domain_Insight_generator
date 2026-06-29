@@ -1,0 +1,78 @@
+{
+  "id": "mS0OA8HQm2g",
+  "title": "Quiz – Slide 5",
+  "page": 5,
+  "created_at": "2026-05-22T09:49:06",
+  "questions": [
+    {
+      "answer": "A",
+      "explanation": "Convection cells in the mantle drive the movement of tectonic plates, leading to subduction and the formation of trenches.",
+      "options": {
+        "A": "Convection cells in the mantle",
+        "B": "The formation of sedimentary basins",
+        "C": "The cooling and solidification of magma",
+        "D": "The accumulation and compression of sediments"
+      },
+      "question": "What is the primary mechanism driving the movement of tectonic plates in the Earth's subsurface?"
+    },
+    {
+      "answer": "C",
+      "explanation": "The asthenosphere is a region of partially molten rock beneath the lithosphere, allowing for plate movement.",
+      "options": {
+        "A": "Mantle",
+        "B": "Outer core",
+        "C": "Asthenosphere",
+        "D": "Inner core"
+      },
+      "question": "What is the term for the region of partially molten rock beneath the lithosphere that allows for plate movement?"
+    },
+    {
+      "answer": "B",
+      "explanation": "Sedimentary rocks are formed from the accumulation and compression of sediments.",
+      "options": {
+        "A": "Igneous",
+        "B": "Sedimentary",
+        "C": "Metamorphic",
+        "D": "Magmatic"
+      },
+      "question": "What type of rock is formed from the accumulation and compression of sediments?"
+    },
+    {
+      "answer": "C",
+      "explanation": "Subduction is the process by which one tectonic plate is forced beneath another.",
+      "options": {
+        "A": "Subsidence",
+        "B": "Accommodation",
+        "C": "Subduction",
+        "D": "Convection"
+      },
+      "question": "What is the process by which one tectonic plate is forced beneath another?"
+    },
+    {
+      "answer": "B",
+      "explanation": "A sedimentary basin is a depression in the Earth's surface that accumulates sediments over time.",
+      "options": {
+        "A": "Trench",
+        "B": "Sedimentary basin",
+        "C": "Volcanic arc",
+        "D": "Mountain range"
+      },
+      "question": "What is the term for the depression in the Earth's surface that accumulates sediments over time?"
+    }
+  ],
+  "responses": [
+    {
+      "name": "test",
+      "submitted_at": "2026-05-22T09:49:33",
+      "answers": {
+        "q1": "B",
+        "q2": "C",
+        "q3": "B",
+        "q4": "A",
+        "q5": "D"
+      },
+      "score": 2,
+      "total": 5
+    }
+  ]
+}

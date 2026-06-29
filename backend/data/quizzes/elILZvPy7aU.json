@@ -1,0 +1,78 @@
+{
+  "id": "elILZvPy7aU",
+  "title": "Quiz – Slide 5",
+  "page": 5,
+  "created_at": "2026-05-12T09:35:14",
+  "questions": [
+    {
+      "answer": "B",
+      "explanation": "The asthenosphere's plasticity enables continents to drift, which is a process that affects heat flow, seismic wave propagation, and ultimately, plate tectonics.",
+      "options": {
+        "A": "To generate Earth's magnetic field",
+        "B": "To enable continents to drift through its plasticity",
+        "C": "To create mountain ranges through volcanic activity",
+        "D": "To recycle old crust into the mantle"
+      },
+      "question": "What is the primary function of the asthenosphere in the Earth's internal structure?"
+    },
+    {
+      "answer": "C",
+      "explanation": "Metamorphic rocks result from intense heat and pressure transforming existing rocks, such as turning shale into slate or limestone into marble.",
+      "options": {
+        "A": "Igneous rocks",
+        "B": "Sedimentary rocks",
+        "C": "Metamorphic rocks",
+        "D": "Hydrocarbon reservoirs"
+      },
+      "question": "What is the result of intense heat and pressure transforming existing rocks in the Earth's subsurface?"
+    },
+    {
+      "answer": "B",
+      "explanation": "Tectonic subsidence drives the formation of sedimentary basins and the accumulation of sediment deposits, as it creates accommodation space for sediments to accumulate.",
+      "options": {
+        "A": "Tectonic uplift",
+        "B": "Tectonic subsidence",
+        "C": "Convection currents in the outer core",
+        "D": "Plate motion at mid-ocean ridges"
+      },
+      "question": "What drives the formation of sedimentary basins and the accumulation of sediment deposits?"
+    },
+    {
+      "answer": "A",
+      "explanation": "Convection currents in the mantle drive plate motion, creating new crust at mid-ocean ridges and recycling old crust into trenches.",
+      "options": {
+        "A": "Convection currents in the mantle",
+        "B": "Tectonic subsidence",
+        "C": "Subduction zones",
+        "D": "Earth's magnetic field"
+      },
+      "question": "What is the primary mechanism that drives plate motion and creates new crust at mid-ocean ridges?"
+    },
+    {
+      "answer": "C",
+      "explanation": "Tectonic uplift feeds erosion, which supplies sediment for deposition, demonstrating the interdependent nature of these processes in shaping the Earth's subsurface.",
+      "options": {
+        "A": "Tectonic uplift prevents erosion and sediment deposition",
+        "B": "Erosion occurs independently of tectonic uplift",
+        "C": "Tectonic uplift feeds erosion, which supplies sediment for deposition",
+        "D": "Sediment deposition occurs only in the absence of tectonic uplift"
+      },
+      "question": "What is the relationship between tectonic uplift, erosion, and sediment deposition in the Earth's subsurface?"
+    }
+  ],
+  "responses": [
+    {
+      "name": "john",
+      "submitted_at": "2026-05-12T10:49:03",
+      "answers": {
+        "q1": "B",
+        "q2": "B",
+        "q3": "C",
+        "q4": "C",
+        "q5": "B"
+      },
+      "score": 1,
+      "total": 5
+    }
+  ]
+}
